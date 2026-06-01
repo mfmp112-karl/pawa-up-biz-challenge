@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Week Biz Pawa Up Challenge — Product Document</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0C0C0C;
+  --paper:#F6F3EE;
+  --gold:#2D7D46;
+  --gold-light:#E6F4EC;
+  --gold-dark:#1A5C30;
+  --muted:#888;
+  --border:rgba(12,12,12,0.1);
+  --w1:#0F2744;--w1l:#E3EDF8;--w1m:#1A3A5C;
+  --w2:#1E3A14;--w2l:#ECF5E6;--w2m:#2D5016;
+  --w3:#3D0F22;--w3l:#F8E3EA;--w3m:#5C1A2E;
+  --w4:#231440;--w4l:#EDE6F8;--w4m:#3A1A5C;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.7;}
+
+nav{position:fixed;top:0;left:0;right:0;background:rgba(246,243,238,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:100;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px;}
+.nav-brand{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;letter-spacing:-0.3px;color:var(--ink);}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px;transition:all 0.15s;}
+.nav-links a:hover{background:var(--ink);color:var(--paper)}
+
+.hero{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:80px 40px 60px;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(45,125,70,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(45,125,70,0.06) 1px,transparent 1px);background-size:60px 60px;}
+.hero-circle{position:absolute;border-radius:50%;border:1px solid rgba(45,125,70,0.15);}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;opacity:0.8;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(48px,9vw,88px);font-weight:800;color:#F6F3EE;line-height:0.92;letter-spacing:-2px;margin-bottom:8px;}
+.hero-title span{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--gold);}
+.hero-sub{font-size:18px;color:rgba(246,243,238,0.4);margin-bottom:48px;font-weight:400;max-width:520px;line-height:1.5;}
+.hero-stats{display:flex;gap:40px;border-top:1px solid rgba(246,243,238,0.08);padding-top:32px;}
+.stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#F6F3EE;line-height:1;margin-bottom:4px;}
+.stat-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(246,243,238,0.3);text-transform:uppercase;}
+
+section{padding:80px 40px;max-width:900px;margin:0 auto}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--gold-dark);text-transform:uppercase;margin-bottom:14px;font-weight:500;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:24px;}
+.section-lead{font-size:18px;color:rgba(12,12,12,0.6);max-width:600px;line-height:1.7;margin-bottom:40px;}
+.section-divider{height:1px;background:var(--border);max-width:900px;margin:0 auto;}
+
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px;}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;}
+.product-card.full{grid-column:1/-1;}
+.product-card.green{background:var(--ink);border-color:var(--gold);}
+.card-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.card-label.light{color:rgba(246,243,238,0.35)}
+.card-value{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.card-value.light{color:#F6F3EE}
+.card-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.card-desc.light{color:rgba(246,243,238,0.45)}
+
+.promise-box{background:var(--gold-light);border:1px solid var(--gold);border-radius:16px;padding:28px;margin-bottom:24px;}
+.promise-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold-dark);text-transform:uppercase;margin-bottom:12px;}
+.promise-text{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.5;color:var(--ink);font-style:italic;}
+
+.avatar-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.avatar-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;}
+.avatar-card.dark{background:var(--ink);border-color:transparent;grid-column:1/-1;}
+.avatar-quote{font-family:'Instrument Serif',serif;font-size:20px;font-style:italic;color:#F6F3EE;line-height:1.5;margin-bottom:12px;}
+.avatar-quote-attr{font-family:'DM Mono',monospace;font-size:10px;color:rgba(246,243,238,0.35);letter-spacing:1px;}
+.trait-list{list-style:none;margin-top:12px}
+.trait-list li{font-size:14px;color:rgba(12,12,12,0.7);padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px;line-height:1.5;}
+.trait-list li:last-child{border-bottom:none}
+.trait-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px;}
+
+.delivery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;}
+.delivery-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;}
+.delivery-icon{font-size:28px;margin-bottom:12px;}
+.delivery-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;}
+.delivery-body{font-size:13px;color:var(--muted);line-height:1.6}
+
+.week-schedule{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.schedule-row{display:flex;align-items:center;padding:16px 24px;border-bottom:1px solid var(--border);gap:16px;}
+.schedule-row:last-child{border-bottom:none}
+.schedule-week{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;width:70px;flex-shrink:0;}
+.schedule-calls{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;width:160px;flex-shrink:0;}
+.schedule-desc{font-size:14px;color:var(--muted)}
+
+.milestone-strip{background:var(--ink);border-radius:20px;padding:36px;margin-bottom:40px;position:relative;overflow:hidden;}
+.milestone-strip::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(45,125,70,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(45,125,70,0.07) 1px,transparent 1px);background-size:40px 40px;}
+.milestone-nodes{display:flex;align-items:flex-start;gap:0;position:relative;z-index:1;}
+.milestone-node{flex:1;text-align:center;position:relative;}
+.milestone-node::after{content:'';position:absolute;top:20px;left:50%;width:100%;height:1px;background:linear-gradient(to right,rgba(45,125,70,0.5),rgba(45,125,70,0.1));}
+.milestone-node:last-child::after{display:none}
+.m-icon{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:16px;position:relative;z-index:1;}
+.m-day{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:1px;margin-bottom:4px;}
+.m-name{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#F6F3EE;line-height:1.3;}
+.m-type{font-family:'DM Mono',monospace;font-size:9px;color:rgba(246,243,238,0.3);margin-top:3px;}
+
+.weeks-section{padding:80px 40px;max-width:900px;margin:0 auto;}
+.week-block{border-radius:20px;overflow:hidden;margin-bottom:24px;border:1px solid var(--border);}
+.week-block-header{display:flex;align-items:flex-start;padding:28px;cursor:pointer;gap:20px;}
+.week-number-badge{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:20px;font-weight:800;flex-shrink:0;}
+.week-block-meta{flex:1}
+.week-block-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;opacity:0.6;}
+.week-block-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:4px;}
+.week-block-theme{font-size:14px;color:var(--muted);line-height:1.5;max-width:480px;}
+.week-toggle{font-size:20px;color:var(--muted);transition:transform 0.2s;flex-shrink:0;margin-top:4px;}
+.week-block.open .week-toggle{transform:rotate(180deg)}
+.week-days{display:none;border-top:1px solid var(--border);}
+.week-block.open .week-days{display:block}
+
+.day-row{display:flex;align-items:flex-start;padding:18px 28px;border-bottom:1px solid var(--border);gap:16px;cursor:pointer;transition:background 0.15s;}
+.day-row:last-child{border-bottom:none}
+.day-row:hover{background:rgba(12,12,12,0.02)}
+.day-row.milestone-row{background:var(--gold-light);border-left:3px solid var(--gold);}
+.day-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);width:36px;flex-shrink:0;margin-top:2px;}
+.day-content{flex:1;min-width:0}
+.day-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:3px;}
+.day-focus{font-size:13px;color:var(--muted);}
+.day-detail{display:none;margin-top:12px;background:rgba(12,12,12,0.03);border-radius:10px;padding:14px 16px;}
+.day-row.open .day-detail{display:block}
+.detail-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;margin-top:12px;}
+.detail-label:first-child{margin-top:0}
+.detail-text{font-size:13px;color:rgba(12,12,12,0.7);line-height:1.7;}
+.complete-pill{font-size:12px;color:rgba(12,12,12,0.55);line-height:1.6;font-style:italic;border-left:2px solid var(--gold);padding-left:10px;margin-top:4px;}
+.day-time{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);flex-shrink:0;margin-top:3px;white-space:nowrap;}
+.milestone-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;padding:4px 10px;border-radius:20px;font-family:'Syne',sans-serif;font-size:10px;font-weight:800;margin-top:6px;letter-spacing:0.3px;}
+
+.value-eq-hero{background:var(--ink);border-radius:20px;padding:40px;margin-bottom:24px;text-align:center;position:relative;overflow:hidden;}
+.value-eq-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(45,125,70,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(45,125,70,0.08) 1px,transparent 1px);background-size:50px 50px;}
+.formula{font-family:'DM Mono',monospace;font-size:clamp(11px,3vw,18px);color:rgba(246,243,238,0.5);margin-bottom:16px;position:relative;z-index:1;letter-spacing:-0.5px;}
+.formula span{color:var(--gold);}
+.elevator-pitch{font-family:'Instrument Serif',serif;font-size:clamp(16px,3vw,22px);font-style:italic;color:#F6F3EE;line-height:1.5;max-width:620px;margin:0 auto;position:relative;z-index:1;}
+
+.ve-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.ve-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.ve-card-header{padding:20px 22px 16px;border-bottom:1px solid var(--border);}
+.ve-fraction{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.ve-fraction.top{color:#2D5016}
+.ve-fraction.bottom{color:#5C1A2E}
+.ve-var-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px;}
+.score-bar{height:6px;border-radius:3px;background:rgba(12,12,12,0.08);width:80px;overflow:hidden;}
+.score-fill{height:100%;border-radius:3px;background:var(--gold);}
+.score-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold-dark);font-weight:500;}
+.ve-card-body{padding:20px 22px}
+.ve-detail{font-size:13px;color:rgba(12,12,12,0.7);line-height:1.7;margin-bottom:10px;}
+.ve-detail:last-child{margin-bottom:0}
+.ve-bullet{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:13px;color:rgba(12,12,12,0.7);line-height:1.6;}
+.ve-bullet .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px;}
+
+.guarantee-box{background:var(--ink);border-radius:16px;padding:28px;display:flex;gap:20px;align-items:flex-start;grid-column:1/-1;}
+.guarantee-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#F6F3EE;margin-bottom:8px;}
+.guarantee-text{font-size:14px;color:rgba(246,243,238,0.5);line-height:1.7;}
+
+footer{background:var(--ink);padding:48px 40px;text-align:center;}
+.footer-brand{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#F6F3EE;margin-bottom:8px;letter-spacing:-1px;}
+.footer-sub{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;opacity:0.7;}
+
+@media(max-width:700px){
+  section,.weeks-section{padding:60px 20px}
+  nav{padding:0 16px}
+  .nav-links{display:none}
+  .hero{padding:80px 20px 48px}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .product-grid,.avatar-layout,.delivery-grid,.ve-grid{grid-template-columns:1fr}
+  .product-card.full,.avatar-card.dark,.guarantee-box{grid-column:1}
+  .hero-title{font-size:44px}
+  .week-block-header{padding:20px}
+  .day-row{padding:14px 20px}
+  footer{padding:36px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">4 Week Biz Pawa Up Challenge</div>
+  <ul class="nav-links">
+    <li><a href="#product">Product</a></li>
+    <li><a href="#avatar">Avatar</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#weeks">The 4 Weeks</a></li>
+    <li><a href="#value">Value Equation</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-circle" style="width:400px;height:400px;top:-100px;right:-100px"></div>
+  <div class="hero-circle" style="width:220px;height:220px;top:20px;right:20px"></div>
+  <div class="hero-eyebrow">Marketing FM · Product Document · 2026</div>
+  <h1 class="hero-title">4 Week<br><span>Biz Pawa</span><br>Up Challenge</h1>
+  <p class="hero-sub">Install a documented customer acquisition system in your business — and generate an extra KSh 10,000 in Month 1, growing to KSh 25,000 by Month 2.</p>
+  <div class="hero-stats">
+    <div><div class="stat-val">4</div><div class="stat-label">Weeks</div></div>
+    <div><div class="stat-val">25K</div><div class="stat-label">KSh Price</div></div>
+    <div><div class="stat-val">10K→25K</div><div class="stat-label">KSh Results</div></div>
+    <div><div class="stat-val">100%</div><div class="stat-label">Money-Back</div></div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product">
+  <div class="section-eyebrow">01 — The Product</div>
+  <h2 class="section-title">What it is</h2>
+  <p class="section-lead">The 4 Week Biz Pawa Up Challenge is a structured, done-with-you programme that installs a documented customer acquisition system inside your existing business — so that growth stops depending on your energy and starts running on a system you own permanently.</p>
+
+  <div class="promise-box">
+    <div class="promise-label">The Promise</div>
+    <div class="promise-text">"In 4 weeks, you get a documented customer acquisition system installed in your business — a minimum of KSh 10,000 in new revenue in your first month running it, growing to KSh 25,000 by the second. The system stays. It runs every month after we're done."</div>
+  </div>
+
+  <div style="background:var(--ink);border:1px solid rgba(45,125,70,0.3);border-radius:16px;padding:22px 26px;margin-bottom:24px;display:flex;align-items:flex-start;gap:16px;">
+    <div style="font-size:28px;flex-shrink:0;line-height:1;">📱</div>
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600;">Platform Scope</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#F6F3EE;margin-bottom:6px;">This product covers TikTok. Only TikTok.</div>
+      <div style="font-size:14px;color:rgba(246,243,238,0.5);line-height:1.7;">For 4 weeks, Karl builds the client's TikTok presence from the ground up — account setup, content system, and the first 30 days of video content live and running. Instagram, Facebook, LinkedIn, and YouTube are not included in this product. Clients who want to build on other platforms after completing the challenge can ask about a platform-specific product tweak.</div>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="card-label">Format</div>
+      <div class="card-value">Done-With-You</div>
+      <div class="card-desc">Not a consultant who disappears after a report. Karl works inside your business daily — a 30-minute call every day, WhatsApp for questions in between. The Notion Business HQ is your operating environment throughout.</div>
+    </div>
+    <div class="product-card">
+      <div class="card-label">Operating Environment</div>
+      <div class="card-value">Notion Business HQ</div>
+      <div class="card-desc">Every session, tool, and output lives inside your personal Business HQ workspace. Dashboard, 30-day system, business operations, marketing assets, tools library. You keep it permanently after Week 4 — it becomes your business operating system.</div>
+    </div>
+    <div class="product-card green">
+      <div class="card-label light">Price</div>
+      <div class="card-value light">KSh 25,000</div>
+      <div class="card-desc light">One price. No hidden tiers. Backed by a full money-back guarantee if the client attends every call, completes every weekly assignment, and does not generate the promised results by the end of Month 2.</div>
+    </div>
+    <div class="product-card">
+      <div class="card-label">Duration</div>
+      <div class="card-value">4 Weeks</div>
+      <div class="card-desc">Four structured weeks: Diagnose, Build, Activate, Systemise. The challenge itself is Month 1 — the system installed inside it generates results in Month 2 and every month after.</div>
+    </div>
+    <div class="product-card full">
+      <div class="card-label">What the client has on Day 28</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <div class="ve-bullet"><div class="dot"></div>A written Business X-Ray — every revenue leak named</div>
+        <div class="ve-bullet"><div class="dot"></div>A documented customer acquisition system they own</div>
+        <div class="ve-bullet"><div class="dot"></div>A revenue tracking system running daily</div>
+        <div class="ve-bullet"><div class="dot"></div>A clear written offer that sells without them explaining it</div>
+        <div class="ve-bullet"><div class="dot"></div>A WhatsApp sales funnel set up and active</div>
+        <div class="ve-bullet"><div class="dot"></div>A 30-day TikTok content calendar built for their business</div>
+        <div class="ve-bullet"><div class="dot"></div>An outreach script sequence that has already been sent</div>
+        <div class="ve-bullet"><div class="dot"></div>A Notion Business HQ running their operations permanently</div>
+        <div class="ve-bullet"><div class="dot"></div>KSh 10,000 in new revenue in Month 1</div>
+        <div class="ve-bullet"><div class="dot"></div>The identity: <em>my business now runs on a system, not just on me</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- AVATAR -->
+<section id="avatar">
+  <div class="section-eyebrow">02 — The Avatar</div>
+  <h2 class="section-title">Who it's for</h2>
+  <p class="section-lead">The Established Business Owner. Not a beginner. Not a startup. A real business — 1–3 years running, minimum KSh 50,000 a month — that is good at what it does but stuck at a ceiling it cannot explain or break through.</p>
+
+  <div class="avatar-layout">
+    <div class="avatar-card dark">
+      <div class="avatar-quote">"I know I have a good product. The problem is marketing. I keep trying things but nothing sticks — and I don't know why my revenue looks the same every quarter."</div>
+      <div class="avatar-quote-attr">— The exact words of the Established Business Owner before buying</div>
+    </div>
+    <div class="avatar-card">
+      <div class="card-label">Who they are</div>
+      <ul class="trait-list">
+        <li><div class="trait-dot"></div>1–3 years in business, generating KSh 50K+ per month</li>
+        <li><div class="trait-dot"></div>Real customers — but mostly from referrals and word of mouth</li>
+        <li><div class="trait-dot"></div>Has tried posting on social media — sees engagement, no sales</li>
+        <li><div class="trait-dot"></div>Revenue is inconsistent — great months, then dead months, no pattern</li>
+        <li><div class="trait-dot"></div>Has a WhatsApp full of past clients — no system to reactivate them</li>
+        <li><div class="trait-dot"></div>The business runs on the owner's energy — when they stop, it stops</li>
+        <li><div class="trait-dot"></div>Has spent money on marketing before — unclear what it produced</li>
+      </ul>
+    </div>
+    <div class="avatar-card">
+      <div class="card-label">Their language</div>
+      <ul class="trait-list">
+        <li><div class="trait-dot"></div><em>"My sales are inconsistent — I can't predict next month"</em></li>
+        <li><div class="trait-dot"></div><em>"I post on social media but nothing converts"</em></li>
+        <li><div class="trait-dot"></div><em>"I'm still getting customers from referrals only"</em></li>
+        <li><div class="trait-dot"></div><em>"I know I have a good product — the problem is marketing"</em></li>
+        <li><div class="trait-dot"></div><em>"I feel busy but the money doesn't show it"</em></li>
+        <li><div class="trait-dot"></div><em>"I don't know which part of my marketing is working"</em></li>
+        <li><div class="trait-dot"></div><em>"Some months are great, then it just drops"</em></li>
+      </ul>
+    </div>
+    <div class="avatar-card" style="grid-column:1/-1;background:var(--gold-light);border-color:var(--gold)">
+      <div class="card-label" style="color:var(--gold-dark)">The ceiling problem — and why the product solves it directly</div>
+      <div style="font-size:15px;line-height:1.7;color:rgba(12,12,12,0.75)">This business is not failing. It is functioning. It has customers, revenue, and real proof of concept. The problem is that nothing that drives that revenue is documented, repeatable, or system-driven. Growth depends entirely on the owner's effort in that specific moment. When they stop pushing, the pipeline empties. The Biz Pawa Up Challenge installs the system that makes growth happen without the owner having to personally generate every customer. The result is not just extra revenue. It is a business that runs — consistently, predictably — month after month.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DELIVERY -->
+<section id="delivery">
+  <div class="section-eyebrow">03 — Delivery</div>
+  <h2 class="section-title">How it works</h2>
+  <p class="section-lead">A daily 30-minute call. Karl present the whole time. WhatsApp open for questions between sessions. The Notion Business HQ as the daily operating environment. The client never figures this out alone — and the system they build is theirs permanently.</p>
+
+  <div class="delivery-grid">
+    <div class="delivery-card">
+      <div class="delivery-icon">📞</div>
+      <div class="delivery-title">Daily 30-Min Call</div>
+      <div class="delivery-body">Every working day for 4 weeks. Karl reviews the previous session's output, sets the day's assignment, and clears any blocker before it becomes a reason to stop.</div>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">💬</div>
+      <div class="delivery-title">WhatsApp Support</div>
+      <div class="delivery-body">Open throughout the 4 weeks for questions between calls. Not a broadcast group — a direct line. No client sits stuck between sessions waiting for the next call to get unstuck.</div>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">📋</div>
+      <div class="delivery-title">Notion Business HQ</div>
+      <div class="delivery-body">The daily operating environment. Dashboard, 30-day system, business operations, marketing assets, tools library. Open every morning. Close every evening. The client keeps it permanently after Day 28.</div>
+    </div>
+  </div>
+
+  <div class="week-schedule">
+    <div class="schedule-row" style="background:rgba(12,12,12,0.03)">
+      <div class="schedule-week" style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--ink)">Period</div>
+      <div class="schedule-calls" style="font-size:13px;color:var(--muted);font-family:'Outfit',sans-serif;font-weight:500">Call Structure</div>
+      <div class="schedule-desc" style="font-size:13px;color:var(--muted);font-weight:600">Focus</div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-week">Week 1</div>
+      <div class="schedule-calls">Daily <span style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace">(30 min each)</span></div>
+      <div class="schedule-desc">Diagnose. The Business X-Ray is built. Every revenue leak is named. The ceiling becomes visible for the first time.</div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-week">Week 2</div>
+      <div class="schedule-calls">Daily <span style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace">(30 min each)</span></div>
+      <div class="schedule-desc">Build. The foundation infrastructure is installed — tracking, offer, WhatsApp funnel, lead magnet.</div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-week">Week 3</div>
+      <div class="schedule-calls">Daily <span style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace">(30 min each)</span></div>
+      <div class="schedule-desc">Activate. Content goes live. Outreach starts. The first new customers from the system arrive this week.</div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-week">Week 4</div>
+      <div class="schedule-calls">Daily <span style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace">(30 min each)</span></div>
+      <div class="schedule-desc">Systemise. Everything that worked in Week 3 becomes the recurring system. Day 28 is the verdict call.</div>
+    </div>
+    <div class="schedule-row" style="background:var(--gold-light)">
+      <div class="schedule-week" style="color:var(--gold-dark)">After</div>
+      <div class="schedule-calls" style="font-size:14px;color:var(--gold-dark)">System runs independently</div>
+      <div class="schedule-desc" style="color:var(--gold-dark)">Month 2 target: KSh 25,000 from the installed system. The Business HQ stays. The results compound.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MILESTONE ARC -->
+<div class="weeks-section">
+  <div class="section-eyebrow">04 — The 4 Weeks</div>
+  <h2 class="section-title">The Milestone Arc</h2>
+  <p class="section-lead">Three milestone moments across 28 days. Each one is a different type of win. Each one is a content moment for Karl.</p>
+
+  <div class="milestone-strip">
+    <div class="milestone-nodes">
+      <div class="milestone-node">
+        <div class="m-day">Day 1</div>
+        <div class="m-icon">🔍</div>
+        <div class="m-name">The Challenge Begins</div>
+        <div class="m-type">Commitment Win</div>
+      </div>
+      <div class="milestone-node">
+        <div class="m-day">Day 7</div>
+        <div class="m-icon">🩻</div>
+        <div class="m-name">The Business X-Ray</div>
+        <div class="m-type">Clarity Win</div>
+      </div>
+      <div class="milestone-node">
+        <div class="m-day">Day 19</div>
+        <div class="m-icon">⚡</div>
+        <div class="m-name">First System Sale</div>
+        <div class="m-type">Financial Win</div>
+      </div>
+      <div class="milestone-node">
+        <div class="m-day">Day 28</div>
+        <div class="m-icon">🏆</div>
+        <div class="m-name">Biz Pawa Verdict</div>
+        <div class="m-type">System Win</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="week-block" id="week1" style="border-color:var(--w1m)">
+    <div class="week-block-header" onclick="toggleWeek('week1')">
+      <div class="week-number-badge" style="background:var(--w1l);color:var(--w1m)">W1</div>
+      <div class="week-block-meta">
+        <div class="week-block-label" style="color:var(--w1m)">Week One · Days 1–7</div>
+        <div class="week-block-title">Diagnose</div>
+        <div class="week-block-theme">See the business honestly. Name every leak. Identify the exact ceiling. Nobody leaves Week 1 guessing what is holding their revenue back.</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-days">
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 1</div>
+        <div class="day-content">
+          <div class="day-title">The Business Intake</div>
+          <div class="day-focus">Full business history — revenue, customers, marketing attempts, what worked, what didn't</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Map the last 12 months of the business. Revenue by month, top 5 customers, all marketing that was tried, what produced a customer and what didn't. No editing. No narrative. Just the data.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Every month has a revenue number. Every marketing attempt is listed with its result. Karl has reviewed it.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 2</div>
+        <div class="day-content">
+          <div class="day-title">The Revenue Leak Audit</div>
+          <div class="day-focus">Where is the money leaving — lost leads, unconverted inquiries, unactivated past clients</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Count: how many inquiries did not convert last month? How many past clients haven't bought in 3+ months? How many referrals were never followed up? Each number is a leak. Name the three biggest.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Three revenue leaks are named with a number attached to each. Karl confirms they represent the real ceiling.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 3</div>
+        <div class="day-content">
+          <div class="day-title">The Customer Map</div>
+          <div class="day-focus">Who actually buys — profile, behaviour, trigger, and where they come from</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Describe your top 3 best customers in specific detail — not demographics, behaviour. What triggered them to buy? What did they say before paying? Where did they find you? What makes them repeat?</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Three customer profiles written in enough detail that Karl could recognise them if they messaged him right now.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 4</div>
+        <div class="day-content">
+          <div class="day-title">The Marketing Maturity Score</div>
+          <div class="day-focus">Where the business sits on the marketing maturity spectrum — and what the next level requires</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Score the business across 5 dimensions: Offer Clarity, Lead Generation, Customer Retention, Revenue Tracking, Brand Visibility. Score 1–5 on each. The lowest score identifies the Week 2 priority.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">All 5 scores are in. The lowest dimension is identified and Karl has agreed it is the primary build target for Week 2.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 5</div>
+        <div class="day-content">
+          <div class="day-title">The Owner Dependency Check</div>
+          <div class="day-focus">What stops working the moment the owner stops pushing</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Answer honestly: if you took 2 weeks off and did no outreach, no posting, no referral conversations — what would happen to your revenue? Map exactly what breaks. That list is what the system will replace.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">20 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">A list of 3–5 things that currently only happen because you personally push them. Karl has seen the list.</div>
+          </div>
+        </div>
+        <div class="day-time">20 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 6</div>
+        <div class="day-content">
+          <div class="day-title">The Competitive Landscape</div>
+          <div class="day-focus">Where the business sits relative to the established players in its market</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Name 3 businesses that are further ahead in your market. What do they have that you don't — brand, content, systems, reach? Identify one specific thing from each that the Biz Pawa system will close the gap on.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">3 competitors mapped. 3 specific gaps identified. One gap selected as the Week 3 positioning focus.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+      <div class="day-row milestone-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 7</div>
+        <div class="day-content">
+          <div class="day-title">The Business X-Ray</div>
+          <div class="day-focus">Week 1 synthesis — the full picture in one written document</div>
+          <div class="milestone-badge">🩻 THE BUSINESS X-RAY</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Karl writes the Business X-Ray document using everything from Days 1–6: the revenue leaks, the customer profile, the marketing maturity score, the owner dependency list, and the competitive gaps. The client reviews and confirms it is accurate.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45-minute call</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">The X-Ray document is in the Business HQ. The client can read it and say: "This is exactly what my business looks like. I've never seen it this clearly before."</div>
+            <div class="detail-label">The Win</div>
+            <div class="detail-text">🩻 Clarity — For the first time, the ceiling is named. The business is seen honestly. Week 2 has a clear target.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-block" id="week2" style="border-color:var(--w2m)">
+    <div class="week-block-header" onclick="toggleWeek('week2')">
+      <div class="week-number-badge" style="background:var(--w2l);color:var(--w2m)">W2</div>
+      <div class="week-block-meta">
+        <div class="week-block-label" style="color:var(--w2m)">Week Two · Days 8–14</div>
+        <div class="week-block-title">Build</div>
+        <div class="week-block-theme">Install the infrastructure. The offer is written. The funnel is live. The tracking is running. The business stops being a feeling and becomes a documented system.</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-days">
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 8</div>
+        <div class="day-content">
+          <div class="day-title">The Revenue Command Centre</div>
+          <div class="day-focus">Daily revenue tracking — the CEO's most important daily habit installed today</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Set up the Revenue Command Centre in Notion. Revenue, expenses, leads, conversions — tracked daily. Enter today's numbers. Set the recurring daily reminder. This runs every day from here forward.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">The tracker is live. Today is entered. The recurring reminder is set. Karl has confirmed it is built correctly.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 9</div>
+        <div class="day-content">
+          <div class="day-title">The Offer Engineering Session</div>
+          <div class="day-focus">Rewriting the offer so it sells without the owner explaining it</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Write the offer using the Hormozi framework: dream outcome, perceived likelihood, time delay, effort. Then write it as a single sentence a stranger could read and immediately understand. Karl reviews and approves before it goes anywhere.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Karl can read the offer without asking a single clarifying question. A stranger could buy without speaking to the owner.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 10</div>
+        <div class="day-content">
+          <div class="day-title">The WhatsApp Sales Funnel</div>
+          <div class="day-focus">Building the primary sales channel properly — from inquiry to payment</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Set up WhatsApp Business fully: profile, bio with the engineered offer, catalogue, quick replies for first inquiry, payment confirmation message. Map the full journey: message received → conversation → payment. Every step documented in the Business HQ.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Karl can follow the funnel document and simulate a complete customer journey without asking the owner anything.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 11</div>
+        <div class="day-content">
+          <div class="day-title">The Lead Magnet Build</div>
+          <div class="day-focus">Something valuable that brings strangers into the funnel without a hard sell</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Design one lead magnet specific to the business's best customer — a checklist, a guide, a quiz, or a starter tool. Something they would genuinely want before buying. Build it today in Canva or Notion. Karl reviews for relevance before it goes live.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">60 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">The lead magnet is built, formatted, and ready to send. Karl has confirmed it matches the best customer's actual desire.</div>
+          </div>
+        </div>
+        <div class="day-time">60 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 12</div>
+        <div class="day-content">
+          <div class="day-title">The Past Client Reactivation</div>
+          <div class="day-focus">The fastest revenue in the business — past clients who haven't bought in 90+ days</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Pull every customer who bought more than 90 days ago and hasn't returned. Write a reactivation message — personal, specific, not a broadcast. Karl reviews before sending. Send to a minimum of 10 past clients today.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">10 reactivation messages sent. Screenshots shared with Karl. Every reply has a follow-up plan.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 13</div>
+        <div class="day-content">
+          <div class="day-title">The Customer Database</div>
+          <div class="day-focus">Every customer in one place — so no one falls through the cracks again</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Build the customer database in Notion: name, contact, what they bought, when they last bought, reactivation status. Enter every customer from the last 12 months. This is the business's most valuable asset and it doesn't exist yet.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">60 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Every customer from the last 12 months is in the database. Karl can filter it by last purchase date without asking the owner for anything.</div>
+          </div>
+        </div>
+        <div class="day-time">60 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 14</div>
+        <div class="day-content">
+          <div class="day-title">Week 2 Infrastructure Check</div>
+          <div class="day-focus">Is the foundation solid enough for Week 3 to run on?</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Answer 6 questions: Revenue tracker running daily? Offer written and approved? WhatsApp funnel documented? Lead magnet built? Past client reactivation sent? Customer database complete? Any "no" is fixed before Week 3 starts.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">All 6 are yes. Karl confirms the foundation is ready for activation.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-block" id="week3" style="border-color:var(--w3m)">
+    <div class="week-block-header" onclick="toggleWeek('week3')">
+      <div class="week-number-badge" style="background:var(--w3l);color:var(--w3m)">W3</div>
+      <div class="week-block-meta">
+        <div class="week-block-label" style="color:var(--w3m)">Week Three · Days 15–21</div>
+        <div class="week-block-title">Activate</div>
+        <div class="week-block-theme">The system goes live. Content is published. Outreach is sent. The first sale from the system — not a referral, not a favour — happens this week.</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-days">
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 15</div>
+        <div class="day-content">
+          <div class="day-title">The TikTok Content Foundation</div>
+          <div class="day-focus">30-day TikTok content calendar built — so content never comes from inspiration again</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Map 30 TikTok video ideas for the next month using 3 content types: shows the work (behind the scenes, process, day-in-the-business), teaches the customer (tips, mistakes, how-to), shows who the business is (founder story, values, personality). 10 ideas per type. Each idea is a short-form video concept — hook, body, call to action. Karl approves the 5 strongest for filming and posting this week.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">30 TikTok video ideas in the Notion content calendar. Each has a hook line written. Karl has starred the 5 going live this week.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 16</div>
+        <div class="day-content">
+          <div class="day-title">TikTok Day 1 — Live</div>
+          <div class="day-focus">First TikTok video from the system goes live today</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Film, edit, and post the first TikTok from the approved 5. Karl reviews the draft video before it goes live — hook, pacing, caption, and call to action. After posting, track: views at 1 hour, comments, profile visits, direct messages received. Document in the Business HQ. This is the account's first system-driven post — not a test, a real publish.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">60 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Video is live on TikTok. Link shared with Karl. Day 16 row in the TikTok content tracker is filled with the initial performance numbers.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 17</div>
+        <div class="day-content">
+          <div class="day-title">The Cold Outreach Prep</div>
+          <div class="day-focus">Identifying new potential customers outside the existing network — and writing the messages</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Identify 5 people or businesses outside the existing customer network who match the best customer profile. Write the exact message to each — specific, not a broadcast. Karl reviews all 5 before any are sent.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">5 messages written, Karl has approved them, and the send targets are confirmed for tomorrow.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 18</div>
+        <div class="day-content">
+          <div class="day-title">The Cold Send</div>
+          <div class="day-focus">All 5 messages go out today — before the call, not after</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Send all 5 messages before the day's call. Then join the call and debrief with Karl: what was sent, to whom, what the first responses look like. Do not wait for the perfect moment. The system only proves itself by running.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 min + call</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Screenshots of all 5 sent messages shared with Karl before the call starts.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+      <div class="day-row milestone-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 19</div>
+        <div class="day-content">
+          <div class="day-title">First System Sale</div>
+          <div class="day-focus">The first customer generated by the system — not a referral, not a favour</div>
+          <div class="milestone-badge">⚡ FIRST SYSTEM SALE</div>
+          <div class="day-detail">
+            <div class="detail-label">What this means</div>
+            <div class="detail-text">By Day 19, the reactivation messages, content posts, and outreach sequences are all running. A sale on Day 19 is not lucky — it is the logical output of the system that has been running since Day 12. This is the moment the client understands the difference between effort-driven revenue and system-driven revenue.</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">A payment is received from a customer reached through the system — not a pre-existing referral. Karl is told immediately.</div>
+            <div class="detail-label">The Win</div>
+            <div class="detail-text">⚡ Financial — The system has produced a real sale. Month 1 KSh 10,000 target is now in reach.</div>
+          </div>
+        </div>
+        <div class="day-time">—</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 20</div>
+        <div class="day-content">
+          <div class="day-title">The Referral Trigger</div>
+          <div class="day-focus">Turning one happy customer into the next one — systematically</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Design the referral ask: at what point in the customer journey does Karl ask for a referral? Write the exact script. Send it to the customer most likely to refer this week. Document the response.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">The referral script is in the Business HQ and has been sent to at least one real customer today.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 21</div>
+        <div class="day-content">
+          <div class="day-title">Week 3 Activation Review</div>
+          <div class="day-focus">What the system produced — and what gets scaled in Week 4</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Count: TikTok videos published, views and DMs generated, outreach messages sent, responses received, sales made, reactivations that converted. For every unconverted response: what was the objection and what is the follow-up plan?</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">All numbers are in. Every open conversation has a follow-up scheduled. Karl has identified which TikTok content type drove the most profile visits and DMs.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-block" id="week4" style="border-color:var(--w4m)">
+    <div class="week-block-header" onclick="toggleWeek('week4')">
+      <div class="week-number-badge" style="background:var(--w4l);color:var(--w4m)">W4</div>
+      <div class="week-block-meta">
+        <div class="week-block-label" style="color:var(--w4m)">Week Four · Days 22–28</div>
+        <div class="week-block-title">Systemise</div>
+        <div class="week-block-theme">Make everything that worked in Week 3 run without the owner having to reinvent it. Install the routines. Document the system. The Business HQ becomes the operating manual.</div>
+      </div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-days">
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 22</div>
+        <div class="day-content">
+          <div class="day-title">The Monday Review Ritual</div>
+          <div class="day-focus">The CEO's most important weekly habit — installed as a non-negotiable</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Design the weekly review template: revenue last week, leads generated, content published, outreach sent, conversions, outstanding follow-ups. Set a recurring Monday morning 30-minute block. First review happens today.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">30 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Template built in Notion. First review completed. Recurring Monday block confirmed in the calendar.</div>
+          </div>
+        </div>
+        <div class="day-time">30 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 23</div>
+        <div class="day-content">
+          <div class="day-title">The Dead Week Protocol</div>
+          <div class="day-focus">What the system does during slow months — so revenue never drops to zero again</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Design 3 campaigns that run automatically during slow periods: a past client reactivation broadcast, a referral push to the top 5 advocates, and a lead magnet distribution to the warm list. Write them today so they are ready to deploy on any slow Monday.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">All 3 campaigns are written, stored in the Business HQ, and labelled "deploy on slow week." Karl has reviewed them.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 24</div>
+        <div class="day-content">
+          <div class="day-title">The Operations Database</div>
+          <div class="day-focus">Everything the business does — documented so it runs without the owner's memory</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Document the full service delivery process: from payment received to service delivered to follow-up sent. Every step. Every person responsible. Every time requirement. If someone else had to run the business for a week using only this document — could they?</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">60 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Karl can read the operations document and simulate the full service delivery without asking the owner anything.</div>
+          </div>
+        </div>
+        <div class="day-time">60 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 25</div>
+        <div class="day-content">
+          <div class="day-title">The TikTok Pipeline</div>
+          <div class="day-focus">Month 2 TikTok content calendar — so the account keeps growing after the challenge ends</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Build the Month 2 TikTok calendar using the 30-day content map from Week 3. Schedule 3 videos per week minimum. For each video: hook line written, content type labelled (shows the work / teaches / shows who the business is), lead magnet call to action included once per week. The calendar is in the Business HQ and ready to execute from Day 29.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">12 TikTok videos are planned for Month 2, each with a written hook. Karl has confirmed 6 of them are strong enough to drive profile visits and DMs.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 26</div>
+        <div class="day-content">
+          <div class="day-title">The Gap Day</div>
+          <div class="day-focus">Nothing incomplete survives today — every open loop is closed</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Review every session from Days 1–25. List every output that is incomplete or has a gap. Close every one of them before Day 27. This is not a rest day — it is a completion day.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">Open — however long it takes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">No incomplete outputs remain from the previous 25 days. Karl has confirmed.</div>
+          </div>
+        </div>
+        <div class="day-time">Open</div>
+      </div>
+      <div class="day-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 27</div>
+        <div class="day-content">
+          <div class="day-title">The Business HQ Final Audit</div>
+          <div class="day-focus">Is the system complete enough to run without Karl after tomorrow?</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Open every section of the Business HQ. Zero placeholders. Zero blank fields. Every tracker has real data. Every document has the business's real information. The HQ should be able to onboard a new team member without the owner explaining anything.</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">45 minutes</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">Every section of the Business HQ is complete. Karl has done a final walkthrough and confirmed the system is self-sufficient.</div>
+          </div>
+        </div>
+        <div class="day-time">45 min</div>
+      </div>
+      <div class="day-row milestone-row" onclick="toggleDay(this)">
+        <div class="day-num">Day 28</div>
+        <div class="day-content">
+          <div class="day-title">The Biz Pawa Verdict</div>
+          <div class="day-focus">The final session — the system is assessed, the result is confirmed, the Month 2 plan is locked</div>
+          <div class="milestone-badge">🏆 THE BIZ PAWA VERDICT</div>
+          <div class="day-detail">
+            <div class="detail-label">Assignment</div>
+            <div class="detail-text">Present to Karl: Month 1 revenue total, revenue from the system vs referrals, content published, outreach sent, new customers acquired, customer database size, Business HQ completion status. Karl gives the verdict: is the system installed and ready to generate KSh 25,000 in Month 2?</div>
+            <div class="detail-label">Expected time</div>
+            <div class="detail-text">60-minute final call</div>
+            <div class="detail-label">Complete when</div>
+            <div class="complete-pill">The verdict is in. Either the system is confirmed operational and Month 2 begins — or Karl activates the guarantee. The client does not leave without a clear next step.</div>
+            <div class="detail-label">The Win</div>
+            <div class="detail-text">🏆 System Win — The business no longer runs on the owner's energy alone. It runs on a documented, repeatable system. That system compounds every month from here.</div>
+          </div>
+        </div>
+        <div class="day-time">60 min</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- VALUE EQUATION -->
+<section id="value">
+  <div class="section-eyebrow">05 — The Value Equation</div>
+  <h2 class="section-title">The offer, audited</h2>
+  <p class="section-lead">Alex Hormozi's Value Equation: Value = (Dream Outcome × Perceived Likelihood of Achievement) ÷ (Time Delay × Effort &amp; Sacrifice). Every decision in this product was made against this formula.</p>
+
+  <div class="value-eq-hero">
+    <div class="formula">Value = (<span>Dream Outcome × Likelihood</span>) ÷ (Time Delay × Effort)</div>
+    <div class="elevator-pitch">"I help established Kenyan business owners who are stuck at the same revenue ceiling finally get a documented customer acquisition system — installed inside their business in 4 weeks — without paying an agency that disappears. And if the results don't come, you get your money back."</div>
+  </div>
+
+  <div class="ve-grid">
+    <div class="ve-card">
+      <div class="ve-card-header">
+        <div class="ve-fraction top">↑ Top of fraction — make it bigger</div>
+        <div class="ve-var-name">Dream Outcome</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+          <div class="score-bar"><div class="score-fill" style="width:85%"></div></div>
+          <div class="score-num">8.5 / 10</div>
+        </div>
+      </div>
+      <div class="ve-card-body">
+        <div class="ve-detail"><strong>The identity shift:</strong> "My business finally runs on a system — not just on me."</div>
+        <div class="ve-detail"><strong>The financial proof:</strong> KSh 10,000 in Month 1, KSh 25,000 by Month 2. Specific, stepped, and directly tied to what the system installs.</div>
+        <div class="ve-detail"><strong>The permanence:</strong> The system stays. The Business HQ stays. Month 3, 4, 5 — the system compounds. This is not a 4-week result. It is the beginning of predictable revenue.</div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          <div class="detail-label" style="margin-bottom:6px">What the client owns on Day 28</div>
+          <div class="ve-bullet"><div class="dot"></div>Business X-Ray — the ceiling named in writing</div>
+          <div class="ve-bullet"><div class="dot"></div>Documented customer acquisition system</div>
+          <div class="ve-bullet"><div class="dot"></div>Daily revenue tracking — running independently</div>
+          <div class="ve-bullet"><div class="dot"></div>WhatsApp sales funnel — documented and live</div>
+          <div class="ve-bullet"><div class="dot"></div>30-day TikTok content calendar — Month 2 ready</div>
+          <div class="ve-bullet"><div class="dot"></div>Customer database — every client in one place</div>
+          <div class="ve-bullet"><div class="dot"></div>Notion Business HQ — permanent operating system</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ve-card">
+      <div class="ve-card-header">
+        <div class="ve-fraction top">↑ Top of fraction — make it bigger</div>
+        <div class="ve-var-name">Perceived Likelihood</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+          <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+          <div class="score-num">6 / 10</div>
+        </div>
+      </div>
+      <div class="ve-card-body">
+        <div class="ve-detail"><strong>The guarantee:</strong> Full money-back if the client attends every call, completes every weekly assignment, and does not generate KSh 10,000 in Month 1 and KSh 25,000 by Month 2. The compliance clause means only serious clients qualify — and serious clients get results.</div>
+        <div class="ve-detail"><strong>The tangible deliverable:</strong> The Business HQ is visible, real, and already built for The Social Traveller. It is not a promise — it is a product a prospect can see before they buy.</div>
+        <div class="ve-detail"><strong>The warm audience bridge:</strong> Karl's first 10 clients come from his warm network. Personal trust substitutes for testimonials at this stage.</div>
+        <div style="margin-top:10px;padding:10px 12px;background:var(--gold-light);border-radius:8px;border-left:3px solid var(--gold)">
+          <div style="font-size:12px;color:var(--gold-dark);font-weight:600;margin-bottom:4px">What moves this to 9/10</div>
+          <div style="font-size:13px;color:rgba(12,12,12,0.7)">One complete client with a documented Business HQ, a Month 1 revenue screenshot, and a Month 2 number. That single case study closes the gap entirely.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ve-card">
+      <div class="ve-card-header">
+        <div class="ve-fraction bottom">↓ Bottom of fraction — push it down</div>
+        <div class="ve-var-name">Time Delay</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+          <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+          <div class="score-num">8 / 10</div>
+        </div>
+      </div>
+      <div class="ve-card-body">
+        <div class="ve-detail"><strong>4 weeks:</strong> Short enough to commit to. Long enough to install something real that runs after.</div>
+        <div class="ve-detail"><strong>Early wins prevent dropout:</strong> Day 7 produces the Business X-Ray — a tangible document that makes the investment feel real before the results arrive. Day 12 sends the first reactivation messages. Day 19 is the first system sale.</div>
+        <div style="margin-top:12px">
+          <div class="ve-bullet"><div class="dot"></div><div><strong>Day 1:</strong> Commitment. The business is being looked at honestly.</div></div>
+          <div class="ve-bullet"><div class="dot"></div><div><strong>Day 7:</strong> Clarity. The Business X-Ray is in their hands.</div></div>
+          <div class="ve-bullet"><div class="dot"></div><div><strong>Day 19:</strong> Financial. First system-generated sale.</div></div>
+          <div class="ve-bullet"><div class="dot"></div><div><strong>Day 28:</strong> System. The verdict. Month 2 begins.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ve-card">
+      <div class="ve-card-header">
+        <div class="ve-fraction bottom">↓ Bottom of fraction — push it down</div>
+        <div class="ve-var-name">Effort &amp; Sacrifice</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+          <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+          <div class="score-num">7 / 10</div>
+        </div>
+      </div>
+      <div class="ve-card-body">
+        <div class="ve-detail"><strong>Daily time ask:</strong> 30-minute call + 30–60 minutes of focused work. An established business owner with operations can protect 1–1.5 hours per day for 4 weeks. The Business HQ makes every session frictionless — they open it, read the assignment, and start.</div>
+        <div class="ve-detail"><strong>Pre-built environment:</strong> The Notion Business HQ is already structured. The client fills in real data — they don't design the system. That distinction removes the largest source of friction.</div>
+        <div class="ve-detail"><strong>Group accountability:</strong> 10 clients running simultaneously. The knowledge that others are at the same stage, doing the same work, creates peer momentum that replaces willpower.</div>
+        <div style="margin-top:10px;padding:10px 12px;background:var(--ink);border-radius:8px;">
+          <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:#F6F3EE;line-height:1.6">"The hardest part is looking honestly at what is not working. After Day 7, you will have done that — and everything after is building. Karl is in every session. You are never alone in the discomfort."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guarantee-box">
+      <div style="font-size:36px;flex-shrink:0">🛡️</div>
+      <div>
+        <div class="guarantee-title">The Money-Back Guarantee</div>
+        <div class="guarantee-text">If you attend every daily call, complete every weekly assignment, and execute the outreach and content as instructed — and you do not generate a minimum of KSh 10,000 in new revenue during the 4-week challenge and KSh 25,000 by the end of Month 2 — you receive a full refund. The compliance clause exists not to create a barrier, but to ensure that the client who collects the guarantee is the client who did the work. A serious operator who implements fully will see results. The guarantee protects them. The clause protects the integrity of the product.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Marketing FM</div>
+  <div class="footer-sub">4 Week Biz Pawa Up Challenge · Product Document · 2026</div>
+</footer>
+
+<script>
+function toggleWeek(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function toggleDay(el){
+  el.classList.toggle('open');
+}
+document.getElementById('week1').classList.add('open');
+</script>
+</body>
+</html>
